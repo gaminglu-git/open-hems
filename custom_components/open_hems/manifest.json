@@ -3,9 +3,10 @@
   "name": "Open-HEMS",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/open-hems/open-hems",
+  "dependencies": ["http", "frontend", "panel_custom"],
+  "documentation": "https://github.com/gaminglu-git/open-hems",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/open-hems/open-hems/issues",
+  "issue_tracker": "https://github.com/gaminglu-git/open-hems/issues",
   "requirements": [],
   "version": "0.1.0"
 }

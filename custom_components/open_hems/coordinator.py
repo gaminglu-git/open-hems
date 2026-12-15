@@ -10,6 +10,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import (
@@ -96,6 +97,17 @@ class OpenHemsCoordinator(DataUpdateCoordinator[Decision]):
 
         log_path = Path(hass.config.path(METRICS_LOG_FILENAME))
         self._metrics_logger = MetricsLogger(log_path)
+
+    @property
+    def device_info(self) -> DeviceInfo:
+        """Gemeinsame Geräteinformation für die HA-Geräteübersicht."""
+        return DeviceInfo(
+            identifiers={(DOMAIN, self.entry.entry_id)},
+            name="Open-HEMS",
+            manufacturer="Open-HEMS",
+            model="§ 14a / PV / Preis HEMS",
+            entry_type=DeviceEntryType.SERVICE,
+        )
 
     def _read_power_w(self, entity_id: str, invert: bool = False) -> float:
         """Liest eine Leistungs-Entität und normiert kW automatisch auf W."""

@@ -37,6 +37,7 @@ class OpenHemsP14aBinarySensor(CoordinatorEntity[OpenHemsCoordinator], BinarySen
     def __init__(self, coordinator: OpenHemsCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_p14a_active"
+        self._attr_device_info = coordinator.device_info
 
     @property
     def is_on(self) -> bool | None:

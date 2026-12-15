@@ -44,6 +44,7 @@ class OpenHemsStatusSensor(CoordinatorEntity[OpenHemsCoordinator], SensorEntity)
     def __init__(self, coordinator: OpenHemsCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_status"
+        self._attr_device_info = coordinator.device_info
 
     @property
     def native_value(self) -> str | None:
@@ -74,6 +75,7 @@ class OpenHemsTargetPowerSensor(CoordinatorEntity[OpenHemsCoordinator], SensorEn
     def __init__(self, coordinator: OpenHemsCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_target_power"
+        self._attr_device_info = coordinator.device_info
 
     @property
     def native_value(self) -> float | None:
