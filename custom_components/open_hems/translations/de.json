@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Open-HEMS: Geräte & Sensoren verknüpfen",
+        "description": "Wählen Sie die vorhandenen Home-Assistant-Entitäten für Ihr Energiesystem aus.",
+        "data": {
+          "grid_power_entity": "Netzübergabezähler (Leistung)",
+          "invert_grid_power": "Vorzeichen des Netzzählers invertieren (falls Einspeisung positiv)",
+          "pv_power_entity": "PV-Erzeugungsleistung",
+          "p14a_signal_entity": "§ 14a-Steuerbox-Kontakt",
+          "price_entity": "Dynamischer Strompreis-Sensor",
+          "load_control_entity": "Steuerbarer Verbraucher (Wallbox / Wärmepumpe / Speicher)",
+          "protect_from_shutdown": "Verbraucher vor Abschaltung schützen (nach Möglichkeit nicht ausschalten)"
+        }
+      },
+      "parameters": {
+        "title": "Open-HEMS: Regelungsparameter",
+        "description": "Legen Sie die Schwellenwerte für § 14a EnWG, PV-Überschuss und dynamische Strompreise fest.",
+        "data": {
+          "num_p14a_devices": "Anzahl steuerbarer Verbrauchseinrichtungen (§ 14a GZF)",
+          "load_max_power_w": "Maximale Leistung des Verbrauchers (W)",
+          "pv_surplus_on_w": "Einschaltschwelle PV-Überschuss (W)",
+          "pv_surplus_off_w": "Ausschaltschwelle PV-Überschuss (W)",
+          "price_threshold_ct": "Strompreis-Schwellenwert (ct/kWh)",
+          "min_runtime_sec": "Mindestlaufzeit / Anti-Takten (Sekunden)",
+          "watchdog_timeout_sec": "§ 14a-Watchdog-Timeout bis Fail-Safe (Sekunden)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Open-HEMS Optionen",
+        "data": {
+          "invert_grid_power": "Vorzeichen des Netzzählers invertieren",
+          "protect_from_shutdown": "Verbraucher vor Abschaltung schützen",
+          "pv_surplus_on_w": "Einschaltschwelle PV-Überschuss (W)",
+          "pv_surplus_off_w": "Ausschaltschwelle PV-Überschuss (W)",
+          "price_threshold_ct": "Strompreis-Schwellenwert (ct/kWh)",
+          "min_runtime_sec": "Mindestlaufzeit / Anti-Takten (Sekunden)",
+          "experiment_mode": "Experiment-Modus (für Mess-Logging)"
+        }
+      }
+    }
+  }
+}

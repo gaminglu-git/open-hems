@@ -1,0 +1,47 @@
+# Beispiel-Konfiguration für Home Assistant (nur für das Labor-Testbed)
+# In configuration.yaml einbinden, um den Python-Modbus-Simulator als HA-Entitäten bereitzustellen.
+
+modbus:
+  - name: open_hems_simulator
+    type: tcp
+    host: 127.0.0.1
+    port: 5020
+    sensors:
+      - name: "Sim Netzübergabezähler"
+        slave: 1
+        address: 0
+        input_type: holding
+        data_type: int32
+        unit_of_measurement: W
+        device_class: power
+        scan_interval: 5
+
+      - name: "Sim PV Leistung"
+        slave: 1
+        address: 2
+        input_type: holding
+        data_type: uint32
+        unit_of_measurement: W
+        device_class: power
+        scan_interval: 5
+
+      - name: "Sim Strompreis"
+        slave: 1
+        address: 6
+        input_type: holding
+        data_type: int16
+        scale: 0.01
+        precision: 2
+        unit_of_measurement: ct/kWh
+        scan_interval: 10
+
+    numbers:
+      - name: "Sim Steuerbare Last Sollwert"
+        slave: 1
+        address: 9
+        input_type: holding
+        data_type: uint16
+        min_value: 0
+        max_value: 22000
+        step: 100
+        unit_of_measurement: W

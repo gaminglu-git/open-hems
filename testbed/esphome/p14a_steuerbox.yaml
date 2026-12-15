@@ -1,0 +1,43 @@
+esphome:
+  name: p14a-steuerbox-emulator
+  friendly_name: "§ 14a Steuerbox Emulator"
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+api:
+  # Lokale Home-Assistant-API ohne Cloud-Anbindung
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# Physischer Relais-Ausgang zur Emulation des FNN-Steuerbox-Schaltkontakts
+switch:
+  - platform: gpio
+    pin: GPIO26
+    name: "§ 14a Netzbetreiber-Dimmung Trigger"
+    id: p14a_relay_trigger
+    restore_mode: ALWAYS_OFF
+
+# Rücklesekontakt (verbunden mit dem Relais-Schließer auf GPIO27 -> GND)
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO27
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: "§ 14a Steuerbox Signal"
+    id: p14a_steuerbox_signal
+    device_class: safety
+    filters:
+      - delayed_on_off: 50ms
